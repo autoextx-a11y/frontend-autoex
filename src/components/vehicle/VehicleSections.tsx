@@ -19,6 +19,7 @@ export function VehicleInfo({ v }: { v: Vehicle }) {
     { label: "Drive Train", value: v.drivetrain },
     { label: "Transmission", value: v.transmission },
     { label: "Stock", value: v.stock },
+    { label: "VIN", value: v.vin },
     { label: "Fuel", value: v.fuel },
     { label: "Exterior Color", value: v.exteriorColor },
     { label: "Interior Color", value: v.interiorColor },

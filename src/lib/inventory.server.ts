@@ -76,18 +76,18 @@ export async function allVehicles(): Promise<Vehicle[]> {
 
   const allCars = [...firstPage.data, ...remainingPages.flatMap((page) => page.data)];
 
-  console.log("FINAL INVENTORY COUNT:", allCars.length);
+  // console.log("FINAL INVENTORY COUNT:", allCars.length);
 
-  console.log(
-    "TEST VEHICLES:",
-    allCars
-      .filter((car) => [727, 653, 148].includes(car.id))
-      .map((car) => ({
-        id: car.id,
-        make: car.make,
-        vin: car.vin,
-      })),
-  );
+  // console.log(
+  //   "TEST VEHICLES:",
+  //   allCars
+  //     .filter((car) => [727, 653, 148].includes(car.id))
+  //     .map((car) => ({
+  //       id: car.id,
+  //       make: car.make,
+  //       vin: car.vin,
+  //     })),
+  // );
 
   return allCars.map(mergeApiVehicle);
 }
