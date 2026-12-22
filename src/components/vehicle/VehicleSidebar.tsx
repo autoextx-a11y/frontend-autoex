@@ -182,9 +182,7 @@ export function OpenBadge() {
         {s ? (s.isOpen ? "Open Now" : "Closed") : "Hours"}
       </span>
 
-      {s?.todayLabel === "Closed"
-        ? "10:00 am - 7:00 pm"
-        : (s?.todayLabel ?? "10:00 am - 7:00 pm")}
+      {s?.todayLabel === "Closed" ? "10:00 am - 7:00 pm" : (s?.todayLabel ?? "10:00 am - 7:00 pm")}
     </span>
   );
 }
@@ -212,16 +210,10 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
 
   return (
     <aside className="animate-slide-right">
-      <h2 className="section-heading font-sans text-[2rem]">
-        Quick Connect
-      </h2>
+      <h2 className="section-heading font-sans text-[2rem]">Quick Connect</h2>
 
       <div className="space-y-2 px-2">
-        <Link
-          to="/loan-application"
-          search={{ vehicleId: String(v.id) }}
-          className={btn}
-        >
+        <Link to="/loan-application" search={{ vehicleId: String(v.id) }} className={btn}>
           Apply For Financing
         </Link>
 
@@ -229,29 +221,21 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
           Free Trade In Quote
         </a>
 
-        <button
-          type="button"
-          onClick={() => setDialog("drop")}
-          className={btn}
-        >
+        <button type="button" onClick={() => setDialog("drop")} className={btn}>
           Request Price Drop Alert
         </button>
 
-        <button
-          type="button"
-          onClick={() => setDialog("offer")}
-          className={btn}
-        >
+        <button type="button" onClick={() => setDialog("offer")} className={btn}>
           Make an Offer
         </button>
       </div>
 
       {/* CARFAX badge between action buttons and contact form */}
       <div className="my-4 flex justify-center">
-  <div className="w-[140px]">
-    <CarfaxBadge href={v.carfaxUrl} />
-  </div>
-</div>
+        <div className="w-[140px]">
+          <CarfaxBadge href={v.carfaxUrl} />
+        </div>
+      </div>
 
       {/* Quick contact form */}
       <div className="rounded-[10px] border border-border bg-panel p-5">
@@ -261,9 +245,7 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
         />
       </div>
 
-      <h2 className="section-heading mt-6 font-sans text-[2rem]">
-        Dealership Info
-      </h2>
+      <h2 className="section-heading mt-6 font-sans text-[2rem]">Dealership Info</h2>
 
       <p className="font-bold">{SITE.name}</p>
       <p>{SITE.address.street}</p>
@@ -281,19 +263,14 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
         <OpenBadge />
 
         <ChevronDown
-          className={cn(
-            "size-5 transition-transform duration-300",
-            hoursOpen && "rotate-180",
-          )}
+          className={cn("size-5 transition-transform duration-300", hoursOpen && "rotate-180")}
         />
       </button>
 
       <div
         className={cn(
           "grid transition-all duration-500",
-          hoursOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] opacity-0",
+          hoursOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
         <div className="min-h-0 overflow-hidden">
@@ -322,11 +299,7 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
           {SITE.phone}
         </a>
 
-        <button
-          type="button"
-          onClick={() => setDialog("test")}
-          className={btn}
-        >
+        <button type="button" onClick={() => setDialog("test")} className={btn}>
           Schedule Test Drive
         </button>
       </div>

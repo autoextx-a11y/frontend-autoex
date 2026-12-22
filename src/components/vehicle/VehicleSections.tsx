@@ -266,8 +266,8 @@ export function VehicleInfo({ v }: { v: Vehicle }) {
     { label: "Exterior Color", value: v.exteriorColor },
     { label: "Interior Color", value: v.interiorColor },
     { label: "Body Style", value: v.bodyType },
-  // ].filter((r) => r.value != null && String(r.value).trim() !== "");
-    ];
+    // ].filter((r) => r.value != null && String(r.value).trim() !== "");
+  ];
 
   return (
     <Reveal>
@@ -278,9 +278,9 @@ export function VehicleInfo({ v }: { v: Vehicle }) {
           <div
             key={r.label}
             className={cn(
-             "flex min-w-0 items-center justify-between gap-4 rounded-[4px] px-5 py-4 transition-colors hover:bg-accent",
-               Math.floor(i / 2) % 2 === 0 && "bg-panel",
-               )}
+              "flex min-w-0 items-center justify-between gap-4 rounded-[4px] px-5 py-4 transition-colors hover:bg-accent",
+              Math.floor(i / 2) % 2 === 0 && "bg-panel",
+            )}
           >
             <dt>{r.label}</dt>
             {/* <dd className="text-right font-bold">{r.value}</dd> */}
@@ -321,16 +321,12 @@ function htmlToPlainText(value: string): string {
     .replace(/&#(\d+);/g, (_, code: string) => {
       const number = Number(code);
 
-      return number > 0 && number <= 0x10ffff
-        ? String.fromCodePoint(number)
-        : "";
+      return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : "";
     })
     .replace(/&#x([0-9a-f]+);/gi, (_, code: string) => {
       const number = parseInt(code, 16);
 
-      return number > 0 && number <= 0x10ffff
-        ? String.fromCodePoint(number)
-        : "";
+      return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : "";
     })
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
@@ -346,9 +342,7 @@ export function Description({ v }: { v: Vehicle }) {
 
       {plainDescription && (
         <ShowMore>
-          <div className="whitespace-pre-line leading-relaxed">
-            {plainDescription}
-          </div>
+          <div className="whitespace-pre-line leading-relaxed">{plainDescription}</div>
         </ShowMore>
       )}
     </Reveal>
