@@ -4461,12 +4461,12 @@ function LoanApplicationPage() {
       <main className="mx-auto w-[92%] max-w-none px-0 py-10 sm:py-14">
         <form onSubmit={handleSubmit}>
           {/* VEHICLE: Dealer Center selected_from_inventory fields */}
-          <SectionTitle>Vehicle Information</SectionTitle>
+          <h2 className="mb-4 text-3xl font-bold text-gray-800">Vehicle Information</h2>
           <div className="relative">
             <button
               type="button"
               onClick={() => setVehicleDropdownOpen((open) => !open)}
-              className="flex w-full items-center justify-between border border-gray-200 bg-white px-4 py-4 text-left text-sm text-gray-700 transition hover:border-[#f15a22]"
+              className="flex h-16 min-h-16 w-full items-center justify-between border border-gray-200 bg-white px-4 text-left text-base text-gray-700 transition hover:border-[#f15a22]"
               aria-expanded={vehicleDropdownOpen}
             >
               <span>
@@ -4694,8 +4694,9 @@ function LoanApplicationPage() {
           </button>
           {showTradeIn && <TradeInFields />}
           {/* PRIMARY APPLICANT */}
-          <SectionTitle>Personal Information</SectionTitle>
-          <h3 className="mb-5 text-xl font-bold text-[#333333]">Contact Information</h3>
+          {/* <SectionTitle>Personal Information</SectionTitle> */}
+          <h2 className="mt-8  mb-4 text-3xl font-bold text-gray-800">Personal Information</h2>
+          <h3 className="mb-5 text-2xl font-bold text-[#333333]">Contact Information</h3>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <Field
               label="First Name"
@@ -4759,8 +4760,11 @@ function LoanApplicationPage() {
               type="date"
             />
           </div>
-          <SectionTitle>Address Information</SectionTitle>
-          <AddressFields prefix="primary.current_address" title="Current Address" requiredAddress />
+          {/* <SectionTitle>Address Information</SectionTitle> */}
+
+          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Address Information</h3>
+          {/* <AddressFields prefix="primary.current_address" title="Current Address" requiredAddress /> */}
+          <AddressFields prefix="primary.current_address" title="" requiredAddress />
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Field
               label="Years at Current Address"
@@ -4839,10 +4843,19 @@ function LoanApplicationPage() {
             </div>
           )}
           {/* CURRENT EMPLOYMENT */}
-          <SectionTitle>Employment Information</SectionTitle>
-          <EmploymentFields
+          {/* <SectionTitle>Employment Information</SectionTitle> */}
+
+          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Employment</h3>
+          {/* <EmploymentFields
             prefix="primary.current_employment_data"
             title="Current Employment"
+            includeAddress
+            includeIncomeType
+            useIncomeFrequency
+          /> */}
+          <EmploymentFields
+            prefix="primary.current_employment_data"
+            title=""
             includeAddress
             includeIncomeType
             useIncomeFrequency
@@ -4932,7 +4945,8 @@ function LoanApplicationPage() {
           </div> */}
           {/* DealerCenter Prospect API v2 documents one first_coapplicant_data section. */}
           {/* i have change co-applicant to co buyer just the hard coded words           */}
-          <SectionTitle>Co-Buyer</SectionTitle>
+          {/* <SectionTitle>Co-Buyer</SectionTitle> */}
+          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Co-Buyer</h3>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -4950,7 +4964,8 @@ function LoanApplicationPage() {
           {/* <SectionTitle>Additional Comments</SectionTitle>
           <TextAreaField label="Comments" name="comments" rows={4} /> */}
           {/* AutoEx-only preferences: retained in the form but not mapped to undocumented DealerCenter XML tags. */}
-          <SectionTitle>Desired Lending Terms</SectionTitle>
+          {/* <SectionTitle>Desired Lending Terms</SectionTitle> */}
+          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Desired Lending Terms</h3>
           {/* <p className="mb-4 text-sm text-gray-500">
             These are retained as AutoEx form information. They are not mapped to Dealer Center XML
             because the supplied API document does not define corresponding fields.
