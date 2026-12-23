@@ -70,11 +70,22 @@ function Check({
 }) {
   return (
     <label className="group flex cursor-pointer items-center gap-2.5 py-1 text-sm">
-      <input
+      {/* <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
         className="size-4 cursor-pointer accent-primary"
+      /> */}
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-4 w-4 min-w-4 shrink-0 cursor-pointer
+    appearance-none rounded-[2px]
+    border border-solid border-gray-400
+    bg-white
+    checked:border-primary checked:bg-primary
+    checked:accent-primary"
       />
       {swatch && (
         <span

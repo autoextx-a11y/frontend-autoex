@@ -17,10 +17,16 @@ function FeaturedCard({ v }: { v: VehicleSummary }) {
     ["Ext. Color", v.exteriorColor],
   ] as const;
 
-  const cover = v.photos?.find((photo) => typeof photo === "string" && photo.trim().length > 0);
+  // const cover = v.photos?.find((photo) => typeof photo === "string" && photo.trim().length > 0);
+
+  // const [imageFailed, setImageFailed] = useState(false);
+  const cover = v.photos?.find(
+    (photo) => typeof photo === "string" && photo.trim().length > 0 && photo !== "/placeholder.svg",
+  );
 
   const [imageFailed, setImageFailed] = useState(false);
 
+  const showComingSoon = v.comingSoon || !cover || imageFailed;
   const detailsUrl = vehicleDetailsUrl(v);
 
   return (
@@ -29,7 +35,8 @@ function FeaturedCard({ v }: { v: VehicleSummary }) {
         to={detailsUrl as "/inventory/$make/$model/$stock"}
         className="relative block aspect-[4/3] overflow-hidden bg-muted"
       >
-        {cover && !imageFailed ? (
+        {/* {cover && !imageFailed ? ( */}
+        {!showComingSoon && cover ? (
           <img
             src={photoUrl(cover, "800x600")}
             alt={`${vehicleName(v)} for sale at AutoEx in Irving, TX`}

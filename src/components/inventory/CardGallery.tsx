@@ -44,7 +44,8 @@ export function CardGallery({ v }: { v: VehicleSummary }) {
   return (
     <div className="group/gal relative overflow-hidden bg-muted">
       <Link to={vehicleDetailsUrl(v)} className="relative block aspect-[4/3] overflow-hidden">
-        {!hasPhotos ? (
+        {/* {!hasPhotos ? ( */}
+        {v.comingSoon || !hasPhotos ? (
           <ComingSoonImage />
         ) : (
           <div

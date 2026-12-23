@@ -273,7 +273,14 @@ function VehicleDetailsPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_minmax(320px,440px)]">
           <div className="min-w-0 pt-0">
             <div className="lg:-mt-px">
-              <PhotoGallery photos={v.photos} alt={`${name} for sale in Irving, TX`} />
+              {/* <PhotoGallery photos={v.photos} alt={`${name} for sale in Irving, TX`} /> */}
+              <PhotoGallery
+                photos={v.photos}
+                alt={`${name} for sale in Irving, TX`}
+                vehicleId={v.id}
+                vehicleName={name}
+                comingSoon={v.comingSoon}
+              />
             </div>
 
             <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">

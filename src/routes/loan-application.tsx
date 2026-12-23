@@ -4458,7 +4458,8 @@ function LoanApplicationPage() {
   return (
     <>
       <PageTitle title="Auto Loan Financing in Irving, TX" />
-      <main className="mx-auto w-[92%] max-w-none px-0 py-10 sm:py-14">
+      {/* <main className="mx-auto w-[92%] max-w-none px-0 py-10 sm:py-14"> */}
+      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 xl:px-10">
         <form onSubmit={handleSubmit}>
           {/* VEHICLE: Dealer Center selected_from_inventory fields */}
           <h2 className="mb-4 text-3xl font-bold text-gray-800">Vehicle Information</h2>
@@ -4695,8 +4696,8 @@ function LoanApplicationPage() {
           {showTradeIn && <TradeInFields />}
           {/* PRIMARY APPLICANT */}
           {/* <SectionTitle>Personal Information</SectionTitle> */}
-          <h2 className="mt-8  mb-4 text-3xl font-bold text-gray-800">Personal Information</h2>
-          <h3 className="mb-5 text-2xl font-bold text-[#333333]">Contact Information</h3>
+          <h2 className="mt-12  mb-4 text-3xl font-bold text-gray-800">Personal Information</h2>
+          <h3 className="mt-12 mb-5 text-2xl font-bold text-[#333333]">Contact Information</h3>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <Field
               label="First Name"
@@ -4762,7 +4763,7 @@ function LoanApplicationPage() {
           </div>
           {/* <SectionTitle>Address Information</SectionTitle> */}
 
-          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Address Information</h3>
+          <h3 className="mt-14 mb-5 text-2xl font-bold text-[#333333]">Address Information</h3>
           {/* <AddressFields prefix="primary.current_address" title="Current Address" requiredAddress /> */}
           <AddressFields prefix="primary.current_address" title="" requiredAddress />
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -4845,7 +4846,7 @@ function LoanApplicationPage() {
           {/* CURRENT EMPLOYMENT */}
           {/* <SectionTitle>Employment Information</SectionTitle> */}
 
-          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Employment</h3>
+          <h3 className="mt-14 mb-5 text-2xl font-bold text-[#333333]">Employment</h3>
           {/* <EmploymentFields
             prefix="primary.current_employment_data"
             title="Current Employment"
@@ -4946,7 +4947,7 @@ function LoanApplicationPage() {
           {/* DealerCenter Prospect API v2 documents one first_coapplicant_data section. */}
           {/* i have change co-applicant to co buyer just the hard coded words           */}
           {/* <SectionTitle>Co-Buyer</SectionTitle> */}
-          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Co-Buyer</h3>
+          <h3 className="mt-14 mb-5 text-2xl font-bold text-[#333333]">Co-Buyer</h3>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -4965,7 +4966,7 @@ function LoanApplicationPage() {
           <TextAreaField label="Comments" name="comments" rows={4} /> */}
           {/* AutoEx-only preferences: retained in the form but not mapped to undocumented DealerCenter XML tags. */}
           {/* <SectionTitle>Desired Lending Terms</SectionTitle> */}
-          <h3 className="mt-10 mb-5 text-2xl font-bold text-[#333333]">Desired Lending Terms</h3>
+          <h3 className="mt-14 mb-5 text-2xl font-bold text-[#333333]">Desired Lending Terms</h3>
           {/* <p className="mb-4 text-sm text-gray-500">
             These are retained as AutoEx form information. They are not mapped to Dealer Center XML
             because the supplied API document does not define corresponding fields.
@@ -5011,8 +5012,11 @@ function LoanApplicationPage() {
             </div>
           </div> */}
           {/* CONSENT */}
-          <SectionTitle>Authorization and Consent</SectionTitle>
-          <div className="space-y-4 text-xs leading-6 text-gray-600">
+          {/* <SectionTitle>Authorization and Consent</SectionTitle> */}
+          <h3 className="mt-14 mb-5 text-2xl font-bold text-[#333333]">
+            Authorization and Consent
+          </h3>
+          <div className="space-y-4 text-base leading-6 text-gray-600">
             <p>
               I agree that by submitting this application, I authorize this dealership, as well as
               any potential financing source this dealership presents this application to, to obtain
@@ -5032,8 +5036,8 @@ function LoanApplicationPage() {
             </p>
           </div>
           <label className="mt-4 flex items-center gap-2 text-sm text-gray-700">
-            <input type="checkbox" name="consent.agree_terms" value="true" required />I accept these
-            terms.
+            <input type="checkbox" name="consent.agree_terms" value="true" required />I accept all
+            these terms above.
           </label>
           {submissionMessage && (
             <div
