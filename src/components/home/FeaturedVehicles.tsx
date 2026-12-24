@@ -291,7 +291,7 @@ export function FeaturedVehicles() {
 
     async function loadFeaturedVehicles() {
       try {
-        const response = await fetchFeaturedCars(8);
+        const response = await fetchFeaturedCars(24);
 
         if (cancelled) return;
 
