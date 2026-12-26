@@ -127,9 +127,10 @@ function InventoryPage() {
           >
             <SlidersHorizontal className="size-4" /> Filters {nActive > 0 && `(${nActive})`}
           </button>
-          <p className="text-base">
+          {/* showing 24 of 73 */}
+          {/* <p className="text-base">
             Showing {pageData.from} - {pageData.to} of {pageData.total}
-          </p>
+          </p> */}
           <select
             aria-label="Sort inventory"
             value={sort}
@@ -188,13 +189,18 @@ function InventoryPage() {
           </div>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(260px,325px)_1fr]">
+        {/* <div className="grid gap-4 lg:grid-cols-[minmax(260px,325px)_1fr]">
           <div className="hidden lg:block">
+            {filters}
+            <InventoryContactForm />
+          </div> */}
+        <div className="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-[210px_minmax(0,1fr)] 2xl:grid-cols-[230px_minmax(0,1fr)]">
+          <div className="hidden min-w-0 lg:block">
             {filters}
             <InventoryContactForm />
           </div>
 
-          <div>
+          <div className="min-w-0">
             {pageData.items.length === 0 ? (
               <div className="animate-fade-in border border-border p-12 text-center">
                 <p className="text-lg font-semibold">No vehicles match your filters.</p>
@@ -207,9 +213,13 @@ function InventoryPage() {
                 </button>
               </div>
             ) : (
+              // <ul
+              //   key={`${pageData.page}-${sort}`}
+              //   className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3"
+              // >
               <ul
                 key={`${pageData.page}-${sort}`}
-                className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[1800px]:grid-cols-6 min-[2200px]:grid-cols-7"
               >
                 {pageData.items.map((v, i) => (
                   <li
@@ -244,7 +254,8 @@ function InventoryPage() {
       </div>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-[90vw] max-w-sm overflow-y-auto p-0">
+        {/* <SheetContent side="left" className="w-[90vw] max-w-sm overflow-y-auto p-0"> */}
+        <SheetContent side="left" className="w-[85vw] max-w-[300px] overflow-y-auto p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>Filter Inventory</SheetTitle>
           </SheetHeader>

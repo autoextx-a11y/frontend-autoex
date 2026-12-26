@@ -3,7 +3,7 @@
 import { z } from "zod";
 import type { VehicleSummary } from "./vehicle-types";
 
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 50;
 
 export const SORT_OPTIONS = [
   { value: "added-desc", label: "Date Added: Newest" },
