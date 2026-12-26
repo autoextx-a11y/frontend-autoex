@@ -1,5 +1,6 @@
 import type { ApiCar } from "./cars-api";
 import type { Vehicle } from "./vehicle-types";
+import { getVehiclePhotos, shouldShowComingSoon } from "./photo-utils";
 
 const PLACEHOLDER_IMG = "/placeholder.svg";
 
@@ -18,6 +19,7 @@ export function mapApiCarToVehicle(c: ApiCar): Vehicle {
   //   drivetrain,
   //   equipment,
   // });
+  const vehiclePhotos = getVehiclePhotos(c.photos);
   return {
     id: String(c.id),
     vin: c.vin,
@@ -53,9 +55,17 @@ export function mapApiCarToVehicle(c: ApiCar): Vehicle {
     doors: null,
     seating: null,
 
-    photos: c.photos?.length ? c.photos : [PLACEHOLDER_IMG],
-    comingSoon: !c.photos?.length,
-
+    // photos: c.photos?.length ? c.photos : [PLACEHOLDER_IMG],
+    // comingSoon: !c.photos?.length,
+    //     photos: Array.isArray(c.photos)
+    //   ? c.photos.filter(
+    //       (photo): photo is string =>
+    //         typeof photo === "string" && photo.trim().length > 0,
+    //     )
+    //   : [],
+    // comingSoon: false,
+    photos: vehiclePhotos,
+    comingSoon: shouldShowComingSoon(vehiclePhotos),
     vehicleInfo: [],
 
     description: c.description ? [c.description] : [],
