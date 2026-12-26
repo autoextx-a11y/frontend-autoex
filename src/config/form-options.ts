@@ -313,12 +313,10 @@ export const MECHANICAL_CHECKLIST = [
 export const TRADE_PHOTOS = [
   "Exterior (Front)",
   "Exterior (Rear)",
-  "Exterior (Left)",
-  "Exterior (Right)",
-  "Interior (Front Row)",
-  "Interior (Second Row)",
-  "Interior Dashboard",
-  "Interior Odometer",
+  "Exterior (Drivers Side)",
+  "Exterior (Passenger Side)",
+  "Interior (Front)",
+  "Interior (Back)",
 ] as const;
 
 export const FINDER = {

@@ -269,8 +269,7 @@ function VehicleDetailsPage() {
     <>
       <VdpHeader v={v} />
 
-      {/* <div className="container-site py-0 lg:max-w-[1500px] lg:px-12 2xl:px-[10.5rem]"> */}
-      <div className="w-full max-w-none px-3 py-0 sm:px-5 md:px-6 lg:px-8 2xl:px-12">
+      <div className="container-site py-0 lg:max-w-[1500px] lg:px-12 2xl:px-[10.5rem]">
         <div className="grid gap-10 lg:grid-cols-[1fr_minmax(320px,440px)]">
           <div className="min-w-0 pt-0">
             <div className="lg:-mt-px">
@@ -286,22 +285,17 @@ function VehicleDetailsPage() {
 
             <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div className="animate-fade-up">
-                {/* <h2 className="font-display text-3xl font-bold leading-tight">{name}</h2> */}
-                <h2 className="font-display text-xl font-bold leading-tight md:text-2xl">{name}</h2>
+                <h2 className="font-display text-3xl font-bold leading-tight">{name}</h2>
 
-                {/* <p className="font-display text-xl font-bold uppercase">{v.subtitle}</p> */}
-                <p className="font-display text-base font-bold uppercase">{v.subtitle}</p>
+                <p className="font-display text-xl font-bold uppercase">{v.subtitle}</p>
               </div>
 
               <div className="animate-fade-up text-left [animation-delay:150ms] sm:text-right">
-                {/* <p className="text-sm font-bold">Price</p> */}
-                <p className="text-xs font-bold">Price</p>
+                <p className="text-sm font-bold">Price</p>
 
-                {/* <Price value={v.price} className="text-[2.1rem] font-bold leading-none" /> */}
-                <Price value={v.price} className="text-[1.6rem] font-bold leading-none" />
+                <Price value={v.price} className="text-[2.1rem] font-bold leading-none" />
 
-                {/* {v.mileage != null && <p className="mt-2">{fmtNumber(v.mileage)} miles</p>} */}
-                {v.mileage != null && <p className="mt-2 text-sm">{fmtNumber(v.mileage)} miles</p>}
+                {v.mileage != null && <p className="mt-2">{fmtNumber(v.mileage)} miles</p>}
               </div>
             </div>
 

@@ -46,9 +46,6 @@ export function ShowMore({ children, height = 300 }: { children: ReactNode; heig
   );
 }
 
-// export function SectionTitle({ children }: { children: ReactNode }) {
-//   return <h2 className="section-heading font-sans">{children}</h2>;
-// }
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="section-heading font-sans text-base">{children}</h2>;
+  return <h2 className="section-heading font-sans">{children}</h2>;
 }
