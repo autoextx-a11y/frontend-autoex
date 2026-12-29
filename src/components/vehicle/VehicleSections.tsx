@@ -361,10 +361,12 @@ import { SectionTitle, ShowMore } from "./Collapsible";
 
 export function VehicleInfo({ v }: { v: Vehicle }) {
   const rows = [
+    { label: "Condition", value: v.condition },
     { label: "Year", value: v.year },
     { label: "Make", value: v.make },
     { label: "Model", value: v.model },
     { label: "Trim", value: v.trim },
+    { label: "Odometer", value: v.mileage?.toLocaleString() + " miles" },
     { label: "Engine", value: v.engine },
     { label: "Drive Train", value: v.drivetrain },
     { label: "Transmission", value: v.transmission },
