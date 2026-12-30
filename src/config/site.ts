@@ -43,7 +43,8 @@ export const BUSINESS_HOURS = [
 export type AppPath =
   | "/"
   | "/inventory"
-  | "/loan-application"
+  | "/apply-online"
+  // | "/loan-application"
   | "/value-your-trade"
   | "/shopping-request"
   | "/about-us"
@@ -54,7 +55,8 @@ export type NavLink = { label: string; to: AppPath };
 export const NAV_LINKS: NavLink[] = [
   { to: "/", label: "Home" },
   { to: "/inventory", label: "Inventory" },
-  { to: "/loan-application", label: "Loan Application" },
+  { to: "/apply-online", label: "Apply Online" },
+  // { to: "/loan-application", label: "Loan Application" },
   { to: "/value-your-trade", label: "Value Your Trade" },
   { to: "/shopping-request", label: "Shopping Request" },
   { to: "/about-us", label: "About Us" },
@@ -64,7 +66,8 @@ export const NAV_LINKS: NavLink[] = [
 export const FOOTER_LINKS: NavLink[] = [
   { to: "/", label: "Home" },
   { to: "/inventory", label: "Our Inventory" },
-  { to: "/loan-application", label: "Loan Application" },
+  { to: "/apply-online", label: "Apply Online" },
+  // { to: "/loan-application", label: "Loan Application" },
   { to: "/shopping-request", label: "Car Finder" },
   { to: "/value-your-trade", label: "Value Your Trade" },
   { to: "/about-us", label: "About Us" },
@@ -72,9 +75,16 @@ export const FOOTER_LINKS: NavLink[] = [
 ];
 
 /** Plain-href paths for buttons that pass a vehicle along. */
+// export const LINKS = {
+//   loanApplication: (vehicleId?: string) =>
+//     `/loan-application${vehicleId ? `?vehicleId=${vehicleId}` : ""}`,
+//   valueYourTrade: "/value-your-trade",
+//   terms: "/terms-and-conditions",
+//   sitemap: "/sitemap",
+// } as const;
 export const LINKS = {
   loanApplication: (vehicleId?: string) =>
-    `/loan-application${vehicleId ? `?vehicleId=${vehicleId}` : ""}`,
+    `/apply-online${vehicleId ? `?vehicleId=${encodeURIComponent(vehicleId)}` : ""}`,
   valueYourTrade: "/value-your-trade",
   terms: "/terms-and-conditions",
   sitemap: "/sitemap",

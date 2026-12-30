@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as ApplyOnlineRouteImport } from './routes/apply-online'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as LoanApplicationRouteImport } from './routes/loan-application'
 import { Route as ShoppingRequestRouteImport } from './routes/shopping-request'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplyOnlineRoute = ApplyOnlineRouteImport.update({
+  id: '/apply-online',
+  path: '/apply-online',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -80,6 +86,7 @@ const InventoryMakeModelStockRoute = InventoryMakeModelStockRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/apply-online': typeof ApplyOnlineRoute
   '/contact-us': typeof ContactUsRoute
   '/loan-application': typeof LoanApplicationRoute
   '/shopping-request': typeof ShoppingRequestRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/apply-online': typeof ApplyOnlineRoute
   '/contact-us': typeof ContactUsRoute
   '/loan-application': typeof LoanApplicationRoute
   '/shopping-request': typeof ShoppingRequestRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/apply-online': typeof ApplyOnlineRoute
   '/contact-us': typeof ContactUsRoute
   '/loan-application': typeof LoanApplicationRoute
   '/shopping-request': typeof ShoppingRequestRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/apply-online'
     | '/contact-us'
     | '/loan-application'
     | '/shopping-request'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about-us'
+    | '/apply-online'
     | '/contact-us'
     | '/loan-application'
     | '/shopping-request'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about-us'
+    | '/apply-online'
     | '/contact-us'
     | '/loan-application'
     | '/shopping-request'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  ApplyOnlineRoute: typeof ApplyOnlineRoute
   ContactUsRoute: typeof ContactUsRoute
   LoanApplicationRoute: typeof LoanApplicationRoute
   ShoppingRequestRoute: typeof ShoppingRequestRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/about-us'
       fullPath: '/about-us'
       preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apply-online': {
+      id: '/apply-online'
+      path: '/apply-online'
+      fullPath: '/apply-online'
+      preLoaderRoute: typeof ApplyOnlineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  ApplyOnlineRoute: ApplyOnlineRoute,
   ContactUsRoute: ContactUsRoute,
   LoanApplicationRoute: LoanApplicationRoute,
   ShoppingRequestRoute: ShoppingRequestRoute,

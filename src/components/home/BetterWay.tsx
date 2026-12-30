@@ -9,7 +9,8 @@ type Card = {
   title: [string, string];
   copy: string;
   cta: string;
-  to: "/loan-application" | "/value-your-trade" | "/shopping-request";
+  // to: "/loan-application" | "/value-your-trade" | "/shopping-request";
+  to: "/apply-online" | "/value-your-trade" | "/shopping-request";
   dark?: boolean;
 };
 
@@ -19,7 +20,8 @@ const CARDS: Card[] = [
     title: ["Easy", "Financing"],
     copy: "Fast, Easy and Simple financing available today at AutoEx.",
     cta: "Apply Now",
-    to: "/loan-application",
+    // to: "/loan-application",
+    to: "/apply-online",
   },
   {
     icon: <DollarSign className="size-8" strokeWidth={2.5} />,

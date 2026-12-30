@@ -569,7 +569,10 @@ export function VehicleSidebar({ v }: { v: Vehicle }) {
       <h2 className="section-heading font-sans text-xl">Quick Connect</h2>
 
       <div className="space-y-1.5 px-2">
-        <Link to="/loan-application" search={{ vehicleId: String(v.id) }} className={btn}>
+        {/* <Link to="/loan-application" search={{ vehicleId: String(v.id) }} className={btn}>
+          Apply For Financing
+        </Link> */}
+        <Link to="/apply-online" className={btn}>
           Apply For Financing
         </Link>
 
