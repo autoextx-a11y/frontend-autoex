@@ -329,7 +329,7 @@ export function FeaturedVehicles() {
 
     const timer = window.setInterval(() => {
       embla.scrollNext();
-    }, 4500);
+    }, 2000);
 
     return () => window.clearInterval(timer);
   }, [embla, paused, vehicles.length]);
