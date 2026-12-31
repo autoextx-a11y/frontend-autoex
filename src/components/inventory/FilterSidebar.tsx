@@ -2377,6 +2377,126 @@ function Check({
   );
 }
 
+// function MultiSelectDropdown({
+//   placeholder,
+//   options,
+//   value,
+//   onChange,
+//   disabled = false,
+// }: {
+//   placeholder: string;
+//   options: SelectOption[];
+//   value: string[];
+//   onChange: (value: string[]) => void;
+//   disabled?: boolean;
+// }) {
+//   const [open, setOpen] = useState(false);
+
+//   const toggleValue = (option: string) => {
+//     const next = value.includes(option)
+//       ? value.filter((item) => item !== option)
+//       : [...value, option];
+
+//     onChange(next);
+//   };
+
+//   return (
+//     <div className={cn("relative w-full min-w-0 max-w-full", open && "z-30")}>
+//       {/* Selected values field */}
+//       <div
+//         className={cn(
+//           "flex min-h-10 w-full min-w-0 max-w-full items-center gap-1.5 border border-border bg-card px-2 py-1.5",
+//           disabled ? "cursor-not-allowed bg-muted/40 opacity-60" : "focus-within:border-primary",
+//         )}
+//       >
+//         <div className="flex min-w-0 max-w-full flex-1 flex-wrap items-center gap-1">
+//           {value.map((selected) => (
+//             <span
+//               key={selected}
+//               title={selected}
+//               className="inline-flex min-w-0 max-w-full items-center gap-1 border border-border bg-muted px-1.5 py-1 text-[11px] leading-tight"
+//             >
+//               <span className="min-w-0 truncate">{selected}</span>
+
+//               <button
+//                 type="button"
+//                 disabled={disabled}
+//                 aria-label={`Remove ${selected}`}
+//                 onClick={() => toggleValue(selected)}
+//                 className="shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+//               >
+//                 <X className="size-3" />
+//               </button>
+//             </span>
+//           ))}
+
+//           {value.length === 0 && (
+//             <button
+//               type="button"
+//               disabled={disabled}
+//               onClick={() => setOpen((current) => !current)}
+//               className="min-h-7 min-w-0 flex-1 text-left text-[13px] text-muted-foreground disabled:cursor-not-allowed"
+//             >
+//               {placeholder}
+//             </button>
+//           )}
+//         </div>
+
+//         <button
+//           type="button"
+//           disabled={disabled}
+//           aria-label={`Open ${placeholder} options`}
+//           aria-expanded={open}
+//           onClick={() => setOpen((current) => !current)}
+//           className="shrink-0 p-1 text-muted-foreground hover:text-foreground disabled:cursor-not-allowed"
+//         >
+//           <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+//         </button>
+//       </div>
+
+//       {/* Dropdown options */}
+//       {open && !disabled && (
+//         <>
+//           <button
+//             type="button"
+//             aria-label="Close dropdown"
+//             className="fixed inset-0 z-10 cursor-default"
+//             onClick={() => setOpen(false)}
+//           />
+
+//           <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 w-full min-w-0 max-w-full overflow-x-hidden overflow-y-auto border border-border bg-card p-1.5 shadow-lg">
+//             {options.length > 0 ? (
+//               options.map((option) => (
+//                 <label
+//                   key={option.value}
+//                   className="flex min-w-0 cursor-pointer items-center gap-2 px-1 py-1.5 text-[13px] hover:bg-muted"
+//                 >
+//                   <input
+//                     type="checkbox"
+//                     checked={value.includes(option.value)}
+//                     onChange={() => toggleValue(option.value)}
+//                     className="size-4 shrink-0 accent-primary"
+//                   />
+
+//                   <span className="min-w-0 flex-1 break-words">{option.label}</span>
+
+//                   {option.count != null && (
+//                     <span className="shrink-0 text-[11px] text-muted-foreground">
+//                       ({option.count})
+//                     </span>
+//                   )}
+//                 </label>
+//               ))
+//             ) : (
+//               <p className="px-2 py-3 text-[13px] text-muted-foreground">No options available</p>
+//             )}
+//           </div>
+//         </>
+//       )}
+//     </div>
+//   );
+// }
+
 function MultiSelectDropdown({
   placeholder,
   options,
@@ -2391,6 +2511,11 @@ function MultiSelectDropdown({
   disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const filteredOptions = options.filter((option) =>
+    option.label.toLowerCase().includes(query.trim().toLowerCase()),
+  );
 
   const toggleValue = (option: string) => {
     const next = value.includes(option)
@@ -2401,22 +2526,23 @@ function MultiSelectDropdown({
   };
 
   return (
-    <div className={cn("relative w-full min-w-0 max-w-full", open && "z-30")}>
-      {/* Selected values field */}
+    <div className={cn("relative w-full min-w-0", open && "z-30")}>
       <div
         className={cn(
-          "flex min-h-10 w-full min-w-0 max-w-full items-center gap-1.5 border border-border bg-card px-2 py-1.5",
+          "flex min-h-10 w-full items-center gap-1.5 border border-border bg-card px-2 py-1.5",
           disabled ? "cursor-not-allowed bg-muted/40 opacity-60" : "focus-within:border-primary",
         )}
       >
-        <div className="flex min-w-0 max-w-full flex-1 flex-wrap items-center gap-1">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
           {value.map((selected) => (
             <span
               key={selected}
               title={selected}
               className="inline-flex min-w-0 max-w-full items-center gap-1 border border-border bg-muted px-1.5 py-1 text-[11px] leading-tight"
             >
-              <span className="min-w-0 truncate">{selected}</span>
+              <span className="min-w-0 truncate">
+                {selected.includes("|") ? selected.split("|").slice(1).join("|") : selected}
+              </span>
 
               <button
                 type="button"
@@ -2430,16 +2556,19 @@ function MultiSelectDropdown({
             </span>
           ))}
 
-          {value.length === 0 && (
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={() => setOpen((current) => !current)}
-              className="min-h-7 min-w-0 flex-1 text-left text-[13px] text-muted-foreground disabled:cursor-not-allowed"
-            >
-              {placeholder}
-            </button>
-          )}
+          <input
+            type="text"
+            value={query}
+            disabled={disabled}
+            placeholder={value.length ? "Add another..." : placeholder}
+            aria-label={`Search ${placeholder}`}
+            onFocus={() => setOpen(true)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOpen(true);
+            }}
+            className="min-h-7 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          />
         </div>
 
         <button
@@ -2454,19 +2583,21 @@ function MultiSelectDropdown({
         </button>
       </div>
 
-      {/* Dropdown options */}
       {open && !disabled && (
         <>
           <button
             type="button"
             aria-label="Close dropdown"
             className="fixed inset-0 z-10 cursor-default"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              setQuery("");
+            }}
           />
 
-          <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 w-full min-w-0 max-w-full overflow-x-hidden overflow-y-auto border border-border bg-card p-1.5 shadow-lg">
-            {options.length > 0 ? (
-              options.map((option) => (
+          <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 w-full overflow-y-auto overflow-x-hidden border border-border bg-card p-1.5 shadow-lg">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
                 <label
                   key={option.value}
                   className="flex min-w-0 cursor-pointer items-center gap-2 px-1 py-1.5 text-[13px] hover:bg-muted"
@@ -2488,7 +2619,7 @@ function MultiSelectDropdown({
                 </label>
               ))
             ) : (
-              <p className="px-2 py-3 text-[13px] text-muted-foreground">No options available</p>
+              <p className="px-2 py-3 text-[13px] text-muted-foreground">No matching options</p>
             )}
           </div>
         </>
@@ -2601,7 +2732,8 @@ export function FilterSidebar({
     count,
   }));
 
-  const trimEnabled = selectedMakes.length > 0 && selectedModels.length > 0;
+  // const trimEnabled = selectedMakes.length > 0 && selectedModels.length > 0;
+  const trimEnabled = selectedMakes.length > 0 || selectedModels.length > 0;
 
   const trimOptions: SelectOption[] = sortedEntries(facets.trim).map(([trim, count]) => ({
     value: trim,
@@ -2645,6 +2777,7 @@ export function FilterSidebar({
             placeholder="All Makes"
             options={makeOptions}
             value={selectedMakes}
+
             onChange={(nextMakes) => {
               const validModels = selectedModels.filter((modelKey) =>
                 nextMakes.includes(modelKey.split("|")[0] ?? ""),

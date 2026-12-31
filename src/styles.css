@@ -173,7 +173,7 @@
 }
 
 /* ---------- Backgrounds ---------- */
-@utility bg-hero {
+/* @utility bg-hero {
   background-image:
     linear-gradient(to right, oklch(0.24 0 0 / 0.6), oklch(0.24 0 0 / 0)), var(--img-hero);
   background-size: cover;
@@ -181,6 +181,18 @@
   background-repeat: no-repeat;
   @media (min-width: 576px) {
     background-attachment: fixed;
+  }
+} */
+@utility bg-hero {
+  background-image:
+    linear-gradient(to right, oklch(0.24 0 0 / 0.6), oklch(0.24 0 0 / 0)), var(--img-hero);
+  background-size: cover;
+  background-position: center 58%;
+  background-repeat: no-repeat;
+
+  @media (min-width: 576px) {
+    background-attachment: fixed;
+    background-position: top center;
   }
 }
 
