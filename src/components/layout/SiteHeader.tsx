@@ -224,6 +224,29 @@ import { useEffect, useState } from "react";
 import { IMAGES, NAV_LINKS, SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+// function TopBar() {
+//   return (
+//     <div className="bg-ink-soft text-ink-foreground">
+//       <div className="container-site flex items-center justify-between py-2.5 text-xs xl:text-sm">
+//         <p className="uppercase">
+//           Welcome to <span className="font-bold">AutoEx</span>
+//         </p>
+//         {/* <p className="hidden items-center sm:flex"> */}
+//             <p className="flex items-center">
+
+//           <a href={SITE.phoneHref} className="transition-colors hover:text-highlight">
+//             {SITE.phone}
+//           </a>
+//           <span className="px-4">|</span>
+//           <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-highlight">
+//             {SITE.email}
+//           </a>
+//         </p>
+//       </div>
+//     </div>
+//   );
+// }
+
 function TopBar() {
   return (
     <div className="bg-ink-soft text-ink-foreground">
@@ -231,12 +254,18 @@ function TopBar() {
         <p className="uppercase">
           Welcome to <span className="font-bold">AutoEx</span>
         </p>
-        <p className="hidden items-center sm:flex">
+
+        <p className="flex items-center">
           <a href={SITE.phoneHref} className="transition-colors hover:text-highlight">
             {SITE.phone}
           </a>
-          <span className="px-4">|</span>
-          <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-highlight">
+
+          <span className="hidden px-4 sm:inline">|</span>
+
+          <a
+            href={`mailto:${SITE.email}`}
+            className="hidden transition-colors hover:text-highlight sm:inline"
+          >
             {SITE.email}
           </a>
         </p>
@@ -432,8 +461,7 @@ export function SiteHeader() {
         </Link>
       </div> */}
       {/* Mobile quick navigation */}
-      {/* Mobile quick navigation */}
-      <div className="border-b border-gray-200 bg-white lg:hidden">
+      {/* <div className="border-b border-gray-200 bg-white lg:hidden">
         <div className="container-site grid grid-cols-3">
           <Link
             to="/inventory"
@@ -456,7 +484,7 @@ export function SiteHeader() {
             Financing
           </Link>
         </div>
-      </div>
+      </div> */}
     </header>
   );
 }
