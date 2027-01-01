@@ -255,7 +255,10 @@ export function CardGallery({ v }: { v: VehicleSummary }) {
 
   // Remove empty URLs and known DealerCenter placeholder images.
   const photos = getVehiclePhotos(v.photos);
-
+  console.log("VEHICLE PHOTO COUNT:", vehicleName(v), {
+    total: photos.length,
+    photos,
+  });
   const photoKey = photos.join("|");
 
   useEffect(() => {

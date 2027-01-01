@@ -89,6 +89,10 @@ import type { Vehicle } from "./vehicle-types";
 import { getVehiclePhotos, shouldShowComingSoon } from "./photo-utils";
 
 export function mapApiCarToVehicle(c: ApiCar): Vehicle {
+  console.log("RAW API PHOTOS:", c.stockNumber, {
+    count: c.photos?.length,
+    photos: c.photos,
+  });
   const equipment: string[] = Array.isArray(c.equipment) ? c.equipment : [];
 
   const engine =

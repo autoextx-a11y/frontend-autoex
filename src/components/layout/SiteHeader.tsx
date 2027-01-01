@@ -353,9 +353,9 @@ export function SiteHeader() {
               type="search"
               value={navbarSearch}
               onChange={(e) => setNavbarSearch(e.target.value)}
-              placeholder="Search vehicles..."
+              placeholder="Search our Inventory"
               aria-label="Search vehicles by trim, year, make, model, stock or VIN"
-              className="h-9 w-32 rounded border border-white/30 bg-white px-2 text-sm text-black placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-black xl:w-40"
+              className="h-9 w-32 rounded border border-white/30 bg-white px-2 text-xs text-black placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-black xl:w-40"
             />
 
             <button

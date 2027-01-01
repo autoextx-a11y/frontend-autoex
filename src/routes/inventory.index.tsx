@@ -119,53 +119,67 @@ function InventoryPage() {
           <span className="text-muted-foreground">Inventory</span>
         </nav>
 
-        <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
+        <div className="mb-3 grid grid-cols-1 gap-3 lg:grid-cols-[210px_minmax(0,1fr)] 2xl:grid-cols-[230px_minmax(0,1fr)]">
+          {/* Mobile filter button */}
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex h-10 items-center justify-center gap-2 bg-primary px-4 font-semibold text-primary-foreground lg:hidden"
+            className="flex h-10 w-full items-center justify-center gap-2 bg-primary px-4 font-semibold text-primary-foreground lg:hidden"
           >
-            <SlidersHorizontal className="size-4" /> Filters {nActive > 0 && `(${nActive})`}
+            <SlidersHorizontal className="size-4" />
+            Filters {nActive > 0 && `(${nActive})`}
           </button>
-          {/* showing 24 of 73 */}
-          {/* <p className="text-base">
-            Showing {pageData.from} - {pageData.to} of {pageData.total}
-          </p> */}
-          <p className="text-base">{pageData.total} Vehicles</p>
-          <select
-            aria-label="Sort inventory"
-            value={sort}
-            onChange={(e) => update({ sort: e.target.value as SortValue })}
-            className="field h-10 cursor-pointer md:w-60"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <form
-            className="flex md:ml-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              update({ q: q.trim() || undefined });
-            }}
-          >
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search trim, year, make, model, stock or VIN"
-              aria-label="Search trim, year, make, model, stock or VIN"
-              className="field h-10 md:w-50"
-            />
-            <button
-              type="submit"
-              aria-label="Search"
-              className="grid h-10 w-11 shrink-0 place-items-center bg-primary text-primary-foreground transition-colors hover:bg-primary-deep"
-            >
-              <Search className="size-4" />
-            </button>
-          </form>
+
+          {/* Mobile vehicle count */}
+          <p className="text-sm font-medium lg:hidden">{pageData.total} Vehicles</p>
+
+          {/* Desktop count and sort/search controls */}
+          <div className="flex min-w-0 items-center justify-between gap-3 lg:col-start-2">
+            {/* Desktop count */}
+            <p className="hidden shrink-0 translate-y-2 text-base font-medium lg:block">
+              {pageData.total} Vehicles
+            </p>
+
+            {/* Sort and search */}
+            <div className="grid min-w-0 grid-cols-2 gap-2 md:flex md:items-center md:justify-end md:gap-3">
+              <select
+                aria-label="Sort inventory"
+                value={sort}
+                onChange={(e) => update({ sort: e.target.value as SortValue })}
+                className="field h-10 w-full min-w-0 cursor-pointer md:w-60"
+              >
+                {SORT_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+
+              <form
+                className="flex h-10 w-full min-w-0 md:w-auto"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  update({ q: q.trim() || undefined });
+                }}
+              >
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search our Inventory"
+                  aria-label="Search trim, year, make, model, stock or VIN"
+                  className="field h-10 w-0 min-w-0 flex-1 px-2 text-xs md:w-50"
+                />
+
+                <button
+                  type="submit"
+                  aria-label="Search"
+                  className="grid h-10 w-10 shrink-0 place-items-center bg-primary text-primary-foreground transition-colors hover:bg-primary-deep"
+                >
+                  <Search className="size-4" />
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
 
         {search.q && (

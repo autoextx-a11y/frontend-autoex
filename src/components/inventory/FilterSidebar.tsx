@@ -2354,24 +2354,26 @@ function Check({
   swatch?: string;
 }) {
   return (
-    <label className="group flex min-w-0 cursor-pointer items-center gap-2 py-1 text-[13px] leading-tight">
+    <label className="group flex min-w-0 cursor-pointer items-center gap-1.5 py-1 text-[12px] leading-none">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 shrink-0 cursor-pointer accent-primary"
+        className="size-2.5 shrink-0 cursor-pointer accent-primary"
       />
 
       {swatch && (
         <span
-          className="size-3 shrink-0 border border-border"
-          style={{ background: `var(--swatch-${swatch})` }}
+          className="size-4 shrink-0 rounded-full border border-border"
+          style={{
+            backgroundColor: swatch === "burgundy" ? "#800020" : `var(--swatch-${swatch})`,
+          }}
         />
       )}
 
-      <span className="min-w-0 break-words transition-colors group-hover:text-primary">
-        {label}
-        {count != null && <span className="text-muted-foreground"> ({count})</span>}
+      <span className="flex min-w-0 items-center gap-1 whitespace-nowrap transition-colors group-hover:text-primary">
+        <span>{label}</span>
+        {count != null && <span className="shrink-0 text-muted-foreground">({count})</span>}
       </span>
     </label>
   );
@@ -2867,7 +2869,7 @@ export function FilterSidebar({
       <Section title="Style">
         <p className="mb-2 text-[11px] font-bold uppercase text-muted-foreground">Exterior Color</p>
 
-        <div className="grid min-w-0 grid-cols-2 gap-x-2">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-x-0 gap-y-0.5">
           {sortedEntries(facets.ext).map(([key, count]) => (
             <Check
               key={key}
@@ -2888,7 +2890,7 @@ export function FilterSidebar({
           Interior Color
         </p>
 
-        <div className="grid min-w-0 grid-cols-2 gap-x-2">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-x-0 gap-y-0.5">
           {sortedEntries(facets.int).map(([key, count]) => (
             <Check
               key={key}
