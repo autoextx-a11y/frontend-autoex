@@ -3792,7 +3792,7 @@ export function PhotoGallery({ photos, alt, vehicleId, vehicleName }: PhotoGalle
           </div>
 
           {/* MAIN IMAGE + RIGHT VERTICAL THUMBNAILS */}
-          <div className="flex h-[min(68vh,650px)] w-full min-w-0 gap-2 bg-[#171717] pb-4 pl-3 pr-7">
+          <div className="flex h-[min(68vh,651px)] w-full min-w-0 gap-2 bg-[#171717] pb-4 pl-3 pr-8">
             {/* MAIN LIGHTBOX IMAGE AREA */}
             <div className="flex min-w-0 flex-1 items-center justify-center">
               {/* IMAGE-SIZED WRAPPER: ARROWS POSITIONED RELATIVE TO IMAGE */}
