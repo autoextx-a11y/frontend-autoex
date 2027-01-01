@@ -2754,8 +2754,8 @@ export function FilterSidebar({
           Clear
         </button>
       </div>
-
-      <Section title="Condition">
+      {/* This is condition used section uncomment this         */}
+      {/* <Section title="Condition">
         {sortedEntries(facets.condition).map(([key, count]) => (
           <Check
             key={key}
@@ -2769,7 +2769,7 @@ export function FilterSidebar({
             }
           />
         ))}
-      </Section>
+      </Section> */}
 
       <Section title="Make, Model & Trim">
         <div className="w-full min-w-0 space-y-2">

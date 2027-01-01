@@ -253,8 +253,8 @@ export function VehicleCard({
             </p>
           </div>
         </div>
-
-        <PriceBreakdown price={v.price} className="mt-2" />
+        {/* main inventory page price breakdown uncomment this if needed */}
+        {/* <PriceBreakdown price={v.price} className="mt-2" /> */}
 
         <ul className="mt-2 flex-1 text-xs">
           {rows.map(([k, val]) => (

@@ -308,8 +308,8 @@ function VehicleDetailsPage() {
                 {v.mileage != null && <p className="mt-2 text-sm">{fmtNumber(v.mileage)} miles</p>}
               </div>
             </div>
-
-            <PriceBreakdown price={v.price} className="mt-3" />
+            {/* VDP price breakdown uncomment this */}
+            {/* <PriceBreakdown price={v.price} className="mt-3" /> */}
 
             {/* Vehicle information and description */}
             <div className="mt-10 grid gap-10">

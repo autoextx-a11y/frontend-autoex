@@ -66,7 +66,7 @@ function FooterBottom() {
       <div className="container-site flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
           {/* <p className="text-[13px] font-bold">
-            © {year} Powered by Carsforsale.com<sup>™</sup>
+            © {year} Powered by AutoExllc.com<sup>™</sup>
           </p> */}
           <p className="mt-3 text-[9px]">
             By placing calls, you agree to the{" "}

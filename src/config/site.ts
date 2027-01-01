@@ -111,7 +111,7 @@ export const PRICE_TIERS = [
 ] as const;
 
 export const CONSENT_TEXT =
-  'By clicking "Send", I consent to be contacted by AutoEx and Carsforsale.com at any email address or telephone number I provide, including, without limitation, communications sent via text message to my cell phone or communications sent using an autodialer or prerecorded message. This acknowledgment constitutes my written consent to receive such communications. I have read and agree to the';
+  'By clicking "Send", I consent to be contacted by AutoEx and at any email address or telephone number I provide, including, without limitation, communications sent via text message to my cell phone or communications sent using an autodialer or prerecorded message. This acknowledgment constitutes my written consent to receive such communications. I have read and agree to the';
 
 export const CONSENT_TEXT_MESSAGE =
-  'By clicking "Send Message", I consent to be contacted by AutoEx and Carsforsale.com at any email address or telephone number I provide, including, without limitation, communications sent via text message to my cell phone or communications sent using an autodialer or prerecorded message. I have read and agree to the';
+  'By clicking "Send Message", I consent to be contacted by AutoEx at any email address or telephone number I provide, including, without limitation, communications sent via text message to my cell phone or communications sent using an autodialer or prerecorded message. I have read and agree to the';

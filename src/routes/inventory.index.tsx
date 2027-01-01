@@ -131,6 +131,7 @@ function InventoryPage() {
           {/* <p className="text-base">
             Showing {pageData.from} - {pageData.to} of {pageData.total}
           </p> */}
+          <p className="text-base">{pageData.total} Vehicles</p>
           <select
             aria-label="Sort inventory"
             value={sort}
